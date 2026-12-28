@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國立臺南特殊教育學校｜116年度補助改善無障礙校園環境計畫</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5a6478;
+    --line: #d7dce6;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --brand: #0b5cad;
+    --brand-dark: #073f7a;
+    --accent: #e8a317;
+    --ok: #1b7f4b;
+    --warn-bg: #fff6df;
+    --warn-line: #e8a317;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  a { color: var(--brand); }
+  .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
+  .skip:focus { left: 8px; top: 8px; z-index: 99; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    padding: 56px 24px 48px;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .eyebrow { letter-spacing: .08em; opacity: .9; font-size: 16px; margin: 0 0 8px; }
+  .hero h1 { font-size: 34px; line-height: 1.35; margin: 0 0 12px; }
+  .hero .sub { font-size: 20px; margin: 0; opacity: .95; }
+  .meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .meta span {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 16px;
+  }
+
+  nav.toc {
+    position: sticky; top: 0; z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  nav.toc ul {
+    list-style: none; margin: 0 auto; padding: 10px 16px;
+    max-width: 1100px;
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    font-size: 15px;
+  }
+  nav.toc a { text-decoration: none; color: var(--ink); padding: 4px 8px; border-radius: 6px; }
+  nav.toc a:hover, nav.toc a:focus { background: #e9f1fb; color: var(--brand-dark); }
+  nav.toc a:focus-visible { outline: 3px solid var(--accent); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin: 0 0 24px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  section.card > h2 {
+    margin: 0 0 16px;
+    font-size: 26px;
+    color: var(--brand-dark);
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e6eefa;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 40px; height: 40px; border-radius: 10px;
+    background: var(--brand); color: #fff; font-size: 18px; flex: 0 0 auto;
+    align-self: center;
+  }
+  h3 { font-size: 20px; margin: 26px 0 10px; color: var(--ink); }
+  p { margin: 0 0 12px; }
+  ol.points, ul.points { padding-left: 1.4em; margin: 0 0 12px; }
+  ol.points li, ul.points li { margin-bottom: 6px; }
+  .note {
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn-line);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 16px;
+  }
+  .lead { font-size: 20px; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #eef3fb; color: var(--brand-dark); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.num-cell, th.num-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; background: #f5f8fd; }
+  caption { caption-side: top; text-align: left; font-weight: 700; padding: 8px 0; color: var(--muted); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+  .kpi { background: #f3f7fc; border: 1px solid #dbe6f5; border-radius: 12px; padding: 16px; }
+  .kpi .v { font-size: 30px; font-weight: 800; color: var(--brand-dark); line-height: 1.2; }
+  .kpi .k { font-size: 15px; color: var(--muted); }
+
+  .timeline { list-style: none; padding: 0; margin: 12px 0; border-left: 3px solid #cfe0f5; }
+  .timeline li { position: relative; padding: 0 0 14px 20px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -9px; top: 8px;
+    width: 14px; height: 14px; border-radius: 50%; background: var(--brand);
+  }
+  .timeline strong { color: var(--brand-dark); }
+
+  .prose-block { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 10px 0; background: #fbfcfe; }
+  .prose-block h4 { margin: 0 0 8px; font-size: 17px; color: var(--brand-dark); }
+  .prose-block p:last-child { margin-bottom: 0; }
+
+  figure { margin: 16px 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; background: #fff; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+  .budget-total { font-size: 22px; font-weight: 800; color: var(--brand-dark); }
+  .placeholder { border: 2px dashed #b9c5d8; border-radius: 10px; padding: 14px 16px; color: var(--muted); font-size: 16px; background: #fbfcfe; }
+
+  .appendix li { margin-bottom: 8px; }
+  .tag { display: inline-block; font-size: 13px; padding: 2px 8px; border-radius: 999px; background: #e9eef6; color: var(--muted); margin-left: 6px; vertical-align: middle; }
+
+  footer { text-align: center; color: var(--muted); font-size: 15px; padding: 24px 16px 40px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .hero h1 { font-size: 26px; }
+    section.card { padding: 20px 16px; }
+    section.card > h2 { font-size: 22px; }
+  }
+  @media print {
+    nav.toc, .skip { display: none; }
+    body { background: #fff; font-size: 12pt; }
+    header.hero { background: #fff; color: #000; }
+    section.card { box-shadow: none; break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">國立臺南特殊教育學校｜總務處</p>
+    <h1>申請116年度補助改善無障礙校園環境計畫</h1>
+    <p class="sub">無障礙諮詢小組會議簡報</p>
+    <div class="meta">
+      <span>會議日期：民國116年1月6日（2027年1月6日）</span>
+      <span>申請年度總經費：2,000,000 元</span>
+      <span>預定結案：116年12月31日</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章節導覽">
+  <ul>
+    <li><a href="#s1">1 依據與目的</a></li>
+    <li><a href="#s2">2 計畫說明</a></li>
+    <li><a href="#s3">3 陳報資料</a></li>
+    <li><a href="#s4">4 過去改善情形</a></li>
+    <li><a href="#s5">5 中長期計畫</a></li>
+    <li><a href="#s6">6 116年度申請計畫</a></li>
+    <li><a href="#s7">7 工程內容與經費</a></li>
+    <li><a href="#s8">8 附錄與其他說明</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+  <!-- 1 -->
+  <section class="card" id="s1" aria-labelledby="h-s1">
+    <h2 id="h-s1"><span class="num">1</span>依據與目的</h2>
+    <h3>依據</h3>
+    <p>教育部國民及學前教育署115年12月02日臺教國署原字第1155703981號函頒之「116年度補助國立暨本署主管私立高級中等以下學校及特殊教育學校改善無障礙校園環境計畫申請說明會」。</p>
+    <h3>目的</h3>
+    <ol class="points">
+      <li>考量學校整體環境，逐步改善校園無障礙環境，同時擬定本校無障礙環境改善之中長期計畫。</li>
+      <li>申請補助改善本校無障礙校園環境經費，協助加速建置無障礙校園環境。</li>
+      <li>逐年檢討改善執行成果暨預期效益，調整整體計畫，以期具體落實改善校園無障礙環境計畫。</li>
+      <li>改善校園無障礙環境，讓全校的教職員工生、家長及外賓均能方便校園內活動，展現對身心障礙者的愛心與關懷。</li>
+    </ol>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="s2" aria-labelledby="h-s2">
+    <h2 id="h-s2"><span class="num">2</span>計畫說明</h2>
+    <p>本校特殊學校招收中重度及極重度心智障礙學生，無障礙的需求比普通學校更有需求，依校內實際需求，逐年滾動式修正，主要改善建物為以下建物：</p>
+    <ul class="timeline">
+      <li><strong>教學大樓</strong>：於97年10月2日取得使用執照，為學生上課學習的主要場所，為本計畫首要改善建物。</li>
+      <li><strong>行政大樓</strong>：於68年7月13日取得使用執照，現有禮堂、學生實習工廠在其中，爰建物設計較老舊，當初建造並沒有無障礙概念，故將依計畫逐年改善或採替代措施。</li>
+      <li><strong>其他校內建物</strong>：餐廳、蕙質樓和宿舍，皆為民國67~75年間建造之老舊建築，目前仍做適當之學生學習及生活使用規畫，亦希望逐年改善或採替代措施成就校園無障礙環境。</li>
+    </ul>
+    <div class="prose-block">
+      <h4>其他校內建物之使用執照</h4>
+      <ol class="points">
+        <li>本校餐廳一樓為學生午餐打菜使用，二樓為桌球教室區，使用執照核發日期為71年03月05日。</li>
+        <li>蕙質樓目前規劃為體育器材室，該棟大樓使用執照核發日期為75年10月01日。</li>
+        <li>本校宿舍為男女學生分層使用，其使用執照核發日期為67年09月07日。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="s3" aria-labelledby="h-s3">
+    <h2 id="h-s3"><span class="num">3</span>陳報資料</h2>
+
+    <h3>（一）115學年度身心障礙者基本資料</h3>
+    <p class="lead">資料來源：115/12/10特教通報網</p>
+    <div class="kpis" role="list">
+      <div class="kpi" role="listitem"><div class="v">267</div><div class="k">學生總人數</div></div>
+      <div class="kpi" role="listitem"><div class="v">278</div><div class="k">身心障礙學生（依表列合計）</div></div>
+      <div class="kpi" role="listitem"><div class="v">103</div><div class="k">伴隨肢障人數（輪椅生）</div></div>
+      <div class="kpi" role="listitem"><div class="v">5.33%</div><div class="k">教職員工障礙者進用比率</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>學生障礙類別統計</caption>
+        <thead>
+          <tr>
+            <th>學生總人數</th><th>學部</th><th class="num-cell">智能障礙學生人數</th>
+            <th class="num-cell">伴隨肢障人數（輪椅生）</th><th class="num-cell">伴隨視障人數</th>
+            <th class="num-cell">伴隨聽障人數</th><th>備註</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num-cell" rowspan="5">267</td><td>幼兒部</td><td class="num-cell">9</td><td class="num-cell">8</td><td class="num-cell">1</td><td class="num-cell">0</td>
+            <td rowspan="5">本校全校學生皆領有身心障礙手冊，且以中、重度及極重度障礙為主。伴隨肢障學生有99位，其中有89位為輪椅生，另有部分學生亦伴隨其他障礙，故總計人數會與學校總人數有落差。</td></tr>
+          <tr><td>國小部</td><td class="num-cell">75</td><td class="num-cell">37</td><td class="num-cell">3</td><td class="num-cell">2</td></tr>
+          <tr><td>國中部</td><td class="num-cell">20</td><td class="num-cell">31</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+          <tr><td>高職部</td><td class="num-cell">61</td><td class="num-cell">27</td><td class="num-cell">2</td><td class="num-cell">2</td></tr>
+          <tr class="total"><td>總計</td><td class="num-cell">165</td><td class="num-cell">103</td><td class="num-cell">6</td><td class="num-cell">4</td><td class="num-cell">278</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>教職員工障礙者進用情形</caption>
+        <thead>
+          <tr><th>教職員工總人數</th><th>本校進用障礙者人數（正職）</th><th class="num-cell">進用比率</th><th>備註</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num-cell">150</td>
+            <td>8（教師3人、職員1人、工友4人）</td>
+            <td class="num-cell">5.33%</td>
+            <td>依據身心障礙者權益保障法第38條第1項規定：各級政府機關、公立學校及公營事業機構員工總人數在三十四人以上者，進用具有就業能力之身心障礙者人數，不得低於員工總人數百分之三。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>（二）無障礙諮詢小組會議紀錄</h3>
+    <p>召開115學年度無障礙諮詢小組第1次會議，會議記錄如附錄1（含簽到表）。</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="s4" aria-labelledby="h-s4">
+    <h2 id="h-s4"><span class="num">4</span>過去無障礙校園環境改善情形</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>（三）歷年改善紀錄（107年至116年）</caption>
+        <thead>
+          <tr><th>年度</th><th>改善項目</th><th>地點</th><th class="num-cell">金額</th><th>經費來源</th><th>成效</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>107上</td><td>無障礙設施設備標示</td><td>行政大樓 / 教學大樓 / 餐廳</td><td class="num-cell">9萬元<br><small>（含一般廁所）</small></td><td>國教署</td><td>改善無障礙環境可及性</td></tr>
+          <tr><td>107下</td><td>通道防滑 / 無障礙廁所改善</td><td>教學大樓</td><td class="num-cell">180萬</td><td>國教署</td><td>增加行動不便人員自由活動</td></tr>
+          <tr><td>108下</td><td>電梯標示 / 各空間標示牌</td><td>行政大樓 / 教學大樓</td><td class="num-cell">5萬</td><td>自籌</td><td>改善無障礙環境可及性</td></tr>
+          <tr><td>109下</td><td>舞台升降機 / 禮堂西側樓梯防護格柵</td><td>行政大樓</td><td class="num-cell">36萬</td><td>國教署</td><td>改善無障礙環境可及性</td></tr>
+          <tr><td>110</td><td>無障礙廁所改善</td><td>教學大樓</td><td class="num-cell">200萬</td><td>國教署</td><td>改善無障礙環境可及性</td></tr>
+          <tr><td>111</td><td>無</td><td>/</td><td class="num-cell">/</td><td>/</td><td>/</td></tr>
+          <tr><td>112</td><td>教學大樓通路地面防滑改善（東側1-3樓）/ 昇降機門防夾感應安全裝置</td><td>教學大樓 / 全校各棟建築</td><td class="num-cell">187萬</td><td>國教署</td><td>提供安全好使用之無障礙環境</td></tr>
+          <tr><td>113</td><td>教學大樓1-4樓男廁無障礙廁所改善 / 教學大樓1樓女廁無障礙廁所改善 / 宿舍1樓地坪改善</td><td>教學大樓 / 宿舍</td><td class="num-cell">200萬</td><td>國教署</td><td>提供安全好使用之無障礙環境</td></tr>
+          <tr><td>114</td><td>教學大樓至校車搭乘通道平整工程</td><td>教學大樓至停車場地坪</td><td class="num-cell">200萬</td><td>國教署</td><td>提供良好之通行環境</td></tr>
+          <tr><td>115</td><td>教學大樓南側東段一至三樓地坪改善計畫</td><td>教學大樓南側東段一至三樓地坪</td><td class="num-cell">不予補助</td><td>/</td><td>/</td></tr>
+          <tr><td>116</td><td colspan="5">本年度申請項目見第6、7節</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose-block">
+      <h4>已改善處所及經費來源（備註）</h4>
+      <ol class="points">
+        <li>107年上半年補助9萬元增設本校友善校園無障礙地圖乙座、行政大樓及教學大樓斜坡道、電梯及無障礙廁所指示牌；下半年補助通道防滑50萬及無障礙廁所改善130萬。</li>
+        <li>108年度自籌5萬元：增設電梯外樓層數字盲點字、空間指示牌。</li>
+        <li>109年度下半年補助36萬元：禮堂舞台升降機、禮堂西側室外樓梯下方防護格柵。</li>
+        <li>110年度上半年補助200萬元：無障礙廁所改善工程。</li>
+        <li>112年度上半年補助187萬元：教學大樓通路地面防滑改善（東側2-3樓、1樓健康中心側）及昇降機門防夾感應安全裝置。</li>
+        <li>113年度補助200萬元：宿舍地坪及教學大樓無障礙廁所整修。</li>
+        <li>114年度補助200萬元：教學大樓至校車搭乘通道平整工程。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="s5" aria-labelledby="h-s5">
+    <h2 id="h-s5"><span class="num">5</span>整體改善無障礙校園環境中長期計畫（116–120年）</h2>
+    <p><strong>計畫目的：</strong>分年逐步改善本校校園內之無障礙環境，建置完整安心的無障礙校園環境。</p>
+    <p><strong>總計畫執行期限：</strong>115年1月至120年12月</p>
+    <div class="table-wrap">
+      <table>
+        <caption>分年改善處所及預估經費</caption>
+        <thead><tr><th>年度</th><th>改善計畫</th><th class="num-cell">預估所需經費</th></tr></thead>
+        <tbody>
+          <tr><td>116</td><td>東北側（葉子講台）無障礙斜坡道及通道改善工程。</td><td class="num-cell">200萬元</td></tr>
+          <tr><td>117</td><td>行政大樓東側無障礙斜坡道出入口道路平整工程</td><td class="num-cell">200萬元</td></tr>
+          <tr><td>118</td><td>廁所無障礙設施改善工程</td><td class="num-cell">180萬元</td></tr>
+          <tr><td>119</td><td>行政大樓走廊通道增設扶手約200萬；檢討更新本校空間標示指示牌及標線等約7萬元</td><td class="num-cell">207萬元</td></tr>
+          <tr><td>120</td><td>教學大樓南側地坪防滑改善工程</td><td class="num-cell">200萬元</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>改善優先順序及理由</h3>
+    <div class="prose-block">
+      <h4>一、東北側（葉子講台旁）既有無障礙坡道</h4>
+      <p>本校戶外舞台東北側（葉子講台旁）既有無障礙坡道採轉折式動線設計，因彎道處輪椅轉向空間較為受限，輪椅使用者或協助推行人員於通行時，稍有不慎即容易擦撞坡道兩側設施，影響通行之順暢性及安全性。擬評估採截彎取直、拓寬坡道或改善轉向平台等方式，增加輪椅操作空間，降低擦撞風險。</p>
+    </div>
+    <div class="prose-block">
+      <h4>二、增設舞台第二條無障礙動線</h4>
+      <p>另擬自餐飲教室前方中庭增設一處無障礙坡道，直接銜接戶外舞台，增加舞台無障礙出入動線，縮短輪椅使用者往返舞台之通行距離，並改善大型集會、成果展演及各項校園活動期間人員進出舞台之分流，減少單一坡道集中使用所造成之壅塞情形，提升無障礙通路之可及性、連續性及使用安全，讓行動不便學生亦能更便利地參與舞台展演及各項校園活動。</p>
+    </div>
+    <div class="prose-block">
+      <h4>三、無障礙斜坡道出入口鋪面平整</h4>
+      <p>無障礙斜坡道出入口銜接通路現為透水磚鋪面，因長期使用，部分地坪已有沉陷及凹凸不平情形，造成輪椅及行動輔具通行時產生顛簸與阻力，影響學生通行安全及教職員協助推行輪椅之便利性。擬將該區域納入116年度改善無障礙校園環境補助計畫，改善既有鋪面及高低落差，提升無障礙通路之平整度、安全性及連續性。現有坡道出入口為透氣防水磚讓輪椅通過能夠更平順，保障學生安全通行，使輪椅學生於校園內通行時能更順暢。</p>
+    </div>
+    <div class="prose-block">
+      <h4>四、其他項目</h4>
+      <ul class="points">
+        <li>將本校無障礙廁所更符合現行法規，以便利學生使用。</li>
+        <li>增設行政大樓走廊通道扶手，保障行動便利安全。</li>
+        <li>檢討更新本校空間標示指示牌及標線等，使相關設置能符合實際並落實無障礙設施之人性化及生活適應性。</li>
+        <li>改善教學大樓南側東段一至三樓地坪防滑問題，提供學生安全通行環境。</li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>計畫承辦資訊</caption>
+        <tbody>
+          <tr><th>計畫承辦單位</th><td>總務處</td></tr>
+          <tr><th>聯絡人</th><td>總務主任：陳璽翔<br>電話：(06)3554591#2302<br>傳真：(06)3560535<br>電子信箱：Tnmr2301@tnmr.tn.edu.tw</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="s6" aria-labelledby="h-s6">
+    <h2 id="h-s6"><span class="num">6</span>116年度申請補助改善計畫</h2>
+    <div class="kpis" role="list">
+      <div class="kpi" role="listitem"><div class="v">2,000,000 元</div><div class="k">年度總經費</div></div>
+      <div class="kpi" role="listitem"><div class="v">116/12/31</div><div class="k">預定結案日期</div></div>
+      <div class="kpi" role="listitem"><div class="v">117/2/28</div><div class="k">結報日期</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>計畫名稱及經費</th>
+            <td>戶外葉子舞台周邊無障礙坡道通道改善工程。現有無障礙坡道坡道非直線通道，坡道中間有個彎道，致輪椅使用者，若稍不留意容易擦撞到旁邊，希望能採截彎取直的方式改善坡道的流暢度。提供學生安全通行環境。<br>增加戶外舞台無障礙坡道通道。本次工程計畫總共預估工程費2,000,000元。</td></tr>
+          <tr><th>經費細項</th><td>本年度計畫經費如第7節說明。</td></tr>
+          <tr><th>預定結案日期</th><td>116年12月31日（結報日期：117年2月28日）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>其他說明</h3>
+    <ul class="points">
+      <li>本計畫申請改善補助，於116年1月6日召開校內無障礙諮詢小組會議，會議紀錄請見附錄1。</li>
+      <li>本校無障礙諮詢小組通過內政部營建署「公共建築物設置身心障礙者行動與使用之設施及設備勘驗人員培訓講習」者共8人，無障礙勘檢人員證書影本詳見附錄2。</li>
+      <li>本校教學大樓建築執照或使用執照（附錄3），該棟大樓建照核發日期為96年07月27日，使用執照核發日期為97年10月02日。</li>
+      <li>本校行政大樓使用執照（附錄4），該棟大樓使用執照核發日期為68年07月13日。</li>
+      <li>本校餐廳使用執照（附錄5），該棟大樓使用執照核發日期為71年03月05日。</li>
+      <li>本校蕙質樓使用執照（附錄6），該棟大樓使用執照核發日期為75年10月01日。</li>
+      <li>本校宿舍使用執照（附錄7），該棟大樓使用執照核發日期為67年09月07日。</li>
+    </ul>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="s7" aria-labelledby="h-s7">
+    <h2 id="h-s7"><span class="num">7</span>工程內容與經費</h2>
+
+    <h3>1. 計畫內容說明</h3>
+    <p class="lead">本案計畫：東北側（葉子講台旁）無障礙斜坡道及通道改善工程</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>改善項目名稱</th><td>東北側（葉子講台旁邊）無障礙斜坡道及通道改善工程。</td></tr>
+          <tr><th>現況說明（一）</th><td>既有無障礙坡道採轉折式動線設計，因彎道處輪椅轉向空間較為受限，輪椅使用者或協助推行人員於通行時，稍有不慎即容易擦撞坡道兩側設施，影響通行之順暢性及安全性。擬評估採截彎取直、拓寬坡道或改善轉向平台等方式，增加輪椅操作空間，降低擦撞風險。</td></tr>
+          <tr><th>現況說明（二）</th><td>自餐飲教室前方中庭增設一處無障礙坡道，直接銜接戶外舞台，增加舞台無障礙出入動線，縮短輪椅使用者往返舞台之通行距離，並改善大型集會、成果展演及各項校園活動期間人員進出舞台之分流，減少單一坡道集中使用所造成之壅塞情形，提升無障礙通路之可及性、連續性及使用安全，讓行動不便學生亦能更便利地參與舞台展演及各項校園活動。</td></tr>
+          <tr><th>改善方法</th><td>擬將既有無障礙坡道進行拓寬改善，配合周邊花臺、植栽區及既有扶手設施進行局部調整，增加坡道有效通行淨寬及彎道處之輪椅轉向空間，並改善坡道與前後通路之銜接，降低輪椅使用者及協助推行人員於通行過程中發生擦撞之風險，提升無障礙坡道之通行順暢性、安全性及使用便利性。</td></tr>
+          <tr><th>預期效益</th><td>藉由坡道拓寬及截彎取直，增加輪椅通行與轉向空間，降低擦撞風險及教職員協助推行之負擔，提升無障礙通路之安全性、順暢性及可及性，增進行動不便學生自主通行及平等參與校園活動之機會。</td></tr>
+          <tr><th>預估經費</th><td>工程款約2,000,000元。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>現況照片與改善示意</h3>
+    <div class="gallery">
+      <figure>
+        <img src="images/site-01.jpg" alt="既有無障礙坡道現況照片一" loading="lazy">
+        <figcaption>圖1　既有坡道現況</figcaption>
+      </figure>
+      <figure>
+        <img src="images/site-02.jpg" alt="既有無障礙坡道現況照片二" loading="lazy">
+        <figcaption>圖2　既有坡道與周邊通路現況</figcaption>
+      </figure>
+      <figure>
+        <img src="images/plan-01.jpg" alt="改善示意圖一" loading="lazy">
+        <figcaption>圖3　改善示意圖（一）：坡道拓寬、截彎取直</figcaption>
+      </figure>
+      <figure>
+        <img src="images/plan-02.jpg" alt="改善示意圖二" loading="lazy">
+        <figcaption>圖4　改善示意圖（二）：新增第二條無障礙動線</figcaption>
+      </figure>
+      <figure>
+        <img src="images/plan-03.jpg" alt="改善示意圖三" loading="lazy">
+        <figcaption>圖5　改善示意圖（三）：銜接通路與平整鋪面</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose-block">
+      <h4>改善示意（二）補充說明</h4>
+      <p>原本草地不適合輪椅直接行走，新增通路後，學生可以接近樹木、花草及戶外教學環境，增加生活體驗與感官學習的機會。讓戶外舞台有第二條無障礙進出路線，學生於舞台活動時，可以規劃一側進場、另一側退場，減少輪椅學生在狹窄通路上交會、等待或反覆轉向的情形，對校慶及大型活動尤其實用。藉由新增無障礙坡道，串聯餐飲教室前方中庭、校園綠地及戶外舞台，改善既有空間動線，提升校園綠化區域之可及性與使用效益，增加學生戶外活動及休憩空間。</p>
+    </div>
+
+    <h3>2. 經費細項表</h3>
+    <div class="note">經費數字為申請書草稿內容，之後將依校內補充的經費資料再行更新。</div>
+    <div class="table-wrap">
+      <table>
+        <caption>工程經費細項（單位：元）</caption>
+        <thead>
+          <tr><th class="num-cell">項次</th><th>工程項目</th><th>單位</th><th class="num-cell">數量</th><th class="num-cell">單價</th><th class="num-cell">複價</th><th>備註</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num-cell">1</td><td>現場安全警示維護，工程告示牌</td><td>面</td><td class="num-cell">1</td><td class="num-cell">2,000.0</td><td class="num-cell">2,000.0</td><td></td></tr>
+          <tr><td class="num-cell">2</td><td>工程製表、繪圖、攝影、放樣等費用</td><td>式</td><td class="num-cell">1</td><td class="num-cell">1,820.0</td><td class="num-cell">1,820.0</td><td></td></tr>
+          <tr><td class="num-cell">3</td><td>既有切割打除運棄</td><td>m²</td><td class="num-cell">7,832.0</td><td class="num-cell">100.0</td><td class="num-cell">783,200.0</td><td></td></tr>
+          <tr><td class="num-cell">4</td><td>地面抿石子</td><td>m²</td><td class="num-cell">3,916.0</td><td class="num-cell">210.0</td><td class="num-cell">822,360.0</td><td></td></tr>
+          <tr><td class="num-cell">5</td><td>勞工安全衛生管理費（0.3%）</td><td>式</td><td class="num-cell">1.0</td><td class="num-cell">4,828.0</td><td class="num-cell">4,828.0</td><td></td></tr>
+          <tr><td class="num-cell">6</td><td>工程品質管理費（0.6%）</td><td>式</td><td class="num-cell">1.0</td><td class="num-cell">9,656.0</td><td class="num-cell">9,656.0</td><td></td></tr>
+          <tr><td class="num-cell">7</td><td>廠商利潤、管理費及保險費</td><td>式</td><td class="num-cell">1.0</td><td class="num-cell">86,907.0</td><td class="num-cell">86,907.0</td><td></td></tr>
+          <tr class="total"><td></td><td>8　合計</td><td></td><td></td><td></td><td class="num-cell">1,710,771.0</td><td></td></tr>
+          <tr><td class="num-cell">9</td><td>營業稅（5%）</td><td>式</td><td class="num-cell">1.0</td><td class="num-cell">85,539.0</td><td class="num-cell">85,539.0</td><td></td></tr>
+          <tr class="total"><td></td><td>10　直接工程費合計</td><td></td><td></td><td></td><td class="num-cell">1,796,310.0</td><td></td></tr>
+          <tr><td class="num-cell">11</td><td>空汙及噪音防制（0.35%）</td><td>式</td><td class="num-cell">1.0</td><td class="num-cell">5,987.0</td><td class="num-cell">5,987.0</td><td></td></tr>
+          <tr><td class="num-cell">12</td><td>工程設計監造費</td><td>全</td><td class="num-cell">1.0</td><td class="num-cell">146,573.0</td><td class="num-cell">146,573.0</td><td></td></tr>
+          <tr><td class="num-cell">13</td><td>工程管理費（3%）</td><td>全</td><td class="num-cell">1.0</td><td class="num-cell">51,130</td><td class="num-cell">51,130.0</td><td></td></tr>
+          <tr class="total"><td></td><td>總計</td><td></td><td></td><td></td><td class="num-cell budget-total">2,000,000.0</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>本年度計畫經費如上表；總計 2,000,000 元，與年度總經費相符。</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="s8" aria-labelledby="h-s8">
+    <h2 id="h-s8"><span class="num">8</span>附錄與其他說明</h2>
+    <p>以下附錄均為申請書原附件。其中含個人姓名、證照影像及簽名的文件，為保護個人資料，未公開於本網頁，會議當日可於現場提供紙本或校內檔案供查閱。</p>
+    <ul class="appendix points">
+      <li>附錄1　無障礙諮詢小組會議紀錄（含簽到表）<span class="tag">會議現場提供</span></li>
+      <li>附錄2　「公共建築物設置身心障礙者行動與使用之設施及設備勘驗人員培訓講習」證書影本（7人）<span class="tag">個資，未公開</span></li>
+      <li>附錄3　教學大樓使用執照<span class="tag">會議現場提供</span>
+        <ul class="points">
+          <li>本校原名國立臺南啟智學校，於109年8月1日奉核更名為國立臺南特殊教育學校。</li>
+          <li>本大樓建照核發日期為96年07月27日，使用執照核發日期為97年10月02日。</li>
+        </ul>
+      </li>
+      <li>附錄4　行政大樓使用執照（核發日期：68年07月13日）<span class="tag">會議現場提供</span></li>
+      <li>附錄5　本校餐廳使用執照（核發日期：71年03月05日）<span class="tag">會議現場提供</span></li>
+      <li>附錄6　蕙質樓使用執照（核發日期：75年10月01日）<span class="tag">會議現場提供</span>
+        <ul class="points"><li>蕙質樓當初為供女生宿舍使用，因學生減少目前住宿生已併入另一棟學生宿舍集中管理。</li></ul>
+      </li>
+      <li>附錄7　本校宿舍使用執照（核發日期：67年09月07日）<span class="tag">會議現場提供</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  國立臺南特殊教育學校　總務處　｜　臺南市安南區長和路二段74號<br>
+  申請116年度補助改善無障礙校園環境計畫　無障礙諮詢小組會議簡報
+</footer>
+
+</body>
+</html>
