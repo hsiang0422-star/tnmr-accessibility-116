@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>117年度：行政大樓東側無障礙斜坡道出入口道路平整工程｜國立臺南特殊教育學校</title>
+<style>
+
+  :root {
+    --ink: #1d2433;
+    --muted: #5a6478;
+    --line: #d7dce6;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --brand: #0b5cad;
+    --brand-dark: #073f7a;
+    --accent: #e8a317;
+    --ok: #1b7f4b;
+    --warn-bg: #fff6df;
+    --warn-line: #e8a317;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+    font-size: 21px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  a { color: var(--brand); }
+  .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 8px 12px; }
+  .skip:focus { left: 8px; top: 8px; z-index: 99; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    padding: 56px 24px 48px;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .eyebrow { letter-spacing: .08em; opacity: .9; font-size: 18px; margin: 0 0 8px; }
+  .hero h1 { font-size: 39px; line-height: 1.35; margin: 0 0 12px; }
+  .hero .sub { font-size: 23px; margin: 0; opacity: .95; }
+  .meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .meta span {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 18px;
+  }
+
+  nav.toc {
+    position: sticky; top: 0; z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  nav.toc ul {
+    list-style: none; margin: 0 auto; padding: 10px 16px;
+    max-width: 1100px;
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    font-size: 17px;
+  }
+  nav.toc a { text-decoration: none; color: var(--ink); padding: 4px 8px; border-radius: 6px; }
+  nav.toc a:hover, nav.toc a:focus { background: #e9f1fb; color: var(--brand-dark); }
+  nav.toc a:focus-visible { outline: 3px solid var(--accent); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin: 0 0 24px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  section.card > h2 {
+    margin: 0 0 16px;
+    font-size: 30px;
+    color: var(--brand-dark);
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e6eefa;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 40px; height: 40px; border-radius: 10px;
+    background: var(--brand); color: #fff; font-size: 21px; flex: 0 0 auto;
+    align-self: center;
+  }
+  h3 { font-size: 23px; margin: 26px 0 10px; color: var(--ink); }
+  p { margin: 0 0 12px; }
+  ol.points, ul.points { padding-left: 1.4em; margin: 0 0 12px; }
+  ol.points li, ul.points li { margin-bottom: 6px; }
+  .note {
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn-line);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 18px;
+  }
+  .lead { font-size: 23px; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 18px; background: #fff; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #eef3fb; color: var(--brand-dark); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.num-cell, th.num-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; background: #f5f8fd; }
+  caption { caption-side: top; text-align: left; font-weight: 700; padding: 8px 0; color: var(--muted); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+  .kpi { background: #f3f7fc; border: 1px solid #dbe6f5; border-radius: 12px; padding: 16px; }
+  .kpi .v { font-size: 34px; font-weight: 800; color: var(--brand-dark); line-height: 1.2; }
+  .kpi .k { font-size: 17px; color: var(--muted); }
+
+  .timeline { list-style: none; padding: 0; margin: 12px 0; border-left: 3px solid #cfe0f5; }
+  .timeline li { position: relative; padding: 0 0 14px 20px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -9px; top: 8px;
+    width: 14px; height: 14px; border-radius: 50%; background: var(--brand);
+  }
+  .timeline strong { color: var(--brand-dark); }
+
+  .prose-block { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 10px 0; background: #fbfcfe; }
+  .prose-block h4 { margin: 0 0 8px; font-size: 20px; color: var(--brand-dark); }
+  .prose-block p:last-child { margin-bottom: 0; }
+
+  figure { margin: 16px 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; background: #fff; }
+  figcaption { font-size: 17px; color: var(--muted); margin-top: 6px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+  .budget-total { font-size: 25px; font-weight: 800; color: var(--brand-dark); }
+  .placeholder { border: 2px dashed #b9c5d8; border-radius: 10px; padding: 14px 16px; color: var(--muted); font-size: 18px; background: #fbfcfe; }
+
+  .appendix li { margin-bottom: 8px; }
+  .tag { display: inline-block; font-size: 15px; padding: 2px 8px; border-radius: 999px; background: #e9eef6; color: var(--muted); margin-left: 6px; vertical-align: middle; }
+
+  footer { text-align: center; color: var(--muted); font-size: 17px; padding: 24px 16px 40px; }
+
+
+  .plan-grid { min-width: 720px; width: 100%; }
+  .plan-grid th { width: 1%; }
+  .plan-grid figure { margin: 0; }
+  .plan-grid figure img { width: 100%; height: auto; max-height: none; }
+  .plan-grid td[colspan="2"] { min-width: 420px; }
+  .plan-grid td[colspan="3"] figure img { max-width: 100%; }
+  .plan-grid .pair figure img { width: 100%; }
+  .plan-grid figcaption { font-size: 17px; }
+  .pair { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .plan-wrap-x { overflow-x: auto; }
+  .stat-table th { white-space: normal; text-align: center; }
+  .stat-table td.num-cell { text-align: center; }
+  .stat-table { table-layout: fixed; }
+  .stat-table td.note { line-height: 1.6; }
+  @media (max-width: 640px) {
+    body { font-size: 20px; }
+    .hero h1 { font-size: 30px; }
+    section.card { padding: 20px 16px; }
+    section.card > h2 { font-size: 25px; }
+  }
+  @media print {
+    nav.toc, .skip { display: none; }
+    body { background: #fff; font-size: 12pt; }
+    header.hero { background: #fff; color: #000; }
+    section.card { box-shadow: none; break-inside: avoid-page; }
+  }
+  .back { display: inline-block; margin: 0 0 16px; font-size: 18px; color: var(--brand); text-decoration: none; }
+  .back:hover, .back:focus { text-decoration: underline; }
+  .page-title { font-size: 30px; line-height: 1.4; color: var(--brand-dark); margin: 0 0 6px; }
+  .page-sub { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">國立臺南特殊教育學校｜總務處｜116年度補助改善無障礙校園環境計畫</p>
+    <h1>117年度：行政大樓東側無障礙斜坡道出入口道路平整工程</h1>
+    <p class="sub">工程說明（第5節「改善優先順序及理由」第2點）</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="h-main">
+    <a class="back" href="index.html">← 回到簡報首頁</a>
+    <h2 id="h-main"><span class="num">117</span>行政大樓東側無障礙斜坡道出入口道路平整工程</h2>
+
+    <div class="prose-block">
+      <h4>現況</h4>
+      <p>行政大樓東側既有無障礙斜坡道已設置扶手（照片一）。惟斜坡道出入口銜接之道路鋪面，部分地坪已有裂縫、補丁、沉陷及高低不平情形（照片二），輪椅及行動輔具通過時易產生顛簸，銜接處的高低落差也影響協助推行人員的操作安全。</p>
+    </div>
+
+    <div class="prose-block">
+      <h4>擬辦</h4>
+      <p>擬辦理出入口道路平整，改善既有鋪面之平整度與銜接高低差，使斜坡道與前後通路順平連續，提升無障礙通路之安全性與使用便利性。</p>
+    </div>
+
+    <h3>現況照片</h3>
+    <div class="pair">
+      <figure><a href="images/road-01.jpg" target="_blank" rel="noopener" title="點擊開啟原圖"><img src="images/road-01.jpg" alt="照片一：既有斜坡道及扶手" loading="lazy"></a><figcaption>照片一　既有斜坡道及扶手</figcaption></figure>
+      <figure><a href="images/road-02.jpg" target="_blank" rel="noopener" title="點擊開啟原圖"><img src="images/road-02.jpg" alt="照片二：出入口銜接道路鋪面現況" loading="lazy"></a><figcaption>照片二　出入口銜接道路鋪面現況（裂縫、補丁、高低不平）</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  國立臺南特殊教育學校　總務處　｜　申請116年度補助改善無障礙校園環境計畫
+</footer>
+</body>
+</html>
