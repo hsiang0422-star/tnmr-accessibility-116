@@ -155,7 +155,8 @@
   .plan-wrap-x { overflow-x: auto; }
   .stat-table th { white-space: normal; text-align: center; }
   .stat-table td.num-cell { text-align: center; }
-  .stat-table th:nth-child(7), .stat-table td.note { width: 34%; min-width: 280px; line-height: 1.6; }
+  .stat-table { table-layout: fixed; }
+  .stat-table td.note { line-height: 1.6; }
   @media (max-width: 640px) {
     body { font-size: 20px; }
     .hero h1 { font-size: 30px; }
@@ -247,7 +248,7 @@
       <div class="kpi" role="listitem"><div class="v">5.33%</div><div class="k">教職員工障礙者進用比率</div></div>
     </div>
     <div class="table-wrap">
-      <table class="stat-table">
+      <table class="stat-table"><colgroup><col style="width:10%"><col style="width:10%"><col style="width:12%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:31%"></colgroup>
         <caption>學生障礙類別統計</caption>
         <thead>
           <tr>
