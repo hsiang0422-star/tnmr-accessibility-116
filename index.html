@@ -146,6 +146,11 @@
   .plan-grid { min-width: 720px; }
   .plan-grid th { width: 1%; }
   .plan-grid figure { margin: 0; }
+  .plan-grid figure img { width: 100%; height: auto; max-height: none; }
+  .plan-grid td[colspan="2"] { min-width: 420px; }
+  .plan-grid td[colspan="3"] figure img { max-width: 100%; }
+  .plan-grid .pair figure img { width: 100%; }
+  .plan-grid figcaption { font-size: 15px; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
   .plan-wrap-x { overflow-x: auto; }
   @media (max-width: 640px) {
