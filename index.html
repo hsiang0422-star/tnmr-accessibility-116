@@ -142,6 +142,12 @@
 
   footer { text-align: center; color: var(--muted); font-size: 15px; padding: 24px 16px 40px; }
 
+
+  .plan-grid { min-width: 720px; }
+  .plan-grid th { width: 1%; }
+  .plan-grid figure { margin: 0; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .plan-wrap-x { overflow-x: auto; }
   @media (max-width: 640px) {
     body { font-size: 17px; }
     .hero h1 { font-size: 26px; }
@@ -405,48 +411,45 @@
     <h3>1. 計畫內容說明</h3>
     <p class="lead">本案計畫：東北側（葉子舞台旁邊）無障礙斜坡道及通道改善工程</p>
     <div class="table-wrap">
-      <table>
+      <table class="plan-grid">
         <tbody>
-          <tr><th>改善項目名稱</th><td>東北側（葉子舞台旁邊）無障礙斜坡道及通道改善工程。</td></tr>
-          <tr><th>現況說明（一）</th><td>既有無障礙坡道採轉折式動線設計，因彎道處輪椅轉向空間較為受限，輪椅使用者或協助推行人員於通行時，稍有不慎即容易擦撞坡道兩側設施，影響通行之順暢性及安全性。擬評估採截彎取直、拓寬坡道或改善轉向平台等方式，增加輪椅操作空間，降低擦撞風險。</td></tr>
-          <tr><th>現況說明（二）</th><td>自餐飲教室前方中庭增設一處無障礙坡道，直接銜接戶外舞台，增加舞台無障礙出入動線，縮短輪椅使用者往返舞台之通行距離，並改善大型集會、成果展演及各項校園活動期間人員進出舞台之分流，減少單一坡道集中使用所造成之壅塞情形，提升無障礙通路之可及性、連續性及使用安全，讓行動不便學生亦能更便利地參與舞台展演及各項校園活動。</td></tr>
-          <tr><th>改善方法</th><td>擬將既有無障礙坡道進行拓寬改善，配合周邊花臺、植栽區及既有扶手設施進行局部調整，增加坡道有效通行淨寬及彎道處之輪椅轉向空間，並改善坡道與前後通路之銜接，降低輪椅使用者及協助推行人員於通行過程中發生擦撞之風險，提升無障礙坡道之通行順暢性、安全性及使用便利性。</td></tr>
-          <tr><th>預期效益</th><td>藉由坡道拓寬及截彎取直，增加輪椅通行與轉向空間，降低擦撞風險及教職員協助推行之負擔，提升無障礙通路之安全性、順暢性及可及性，增進行動不便學生自主通行及平等參與校園活動之機會。</td></tr>
-          <tr><th>預估經費</th><td>工程款約2,000,000元。</td></tr>
+          <tr><th colspan="2">改善項目名稱</th><td colspan="3">東北側（葉子舞台旁邊）無障礙斜坡道及通道改善工程。</td></tr>
+          <tr>
+            <th rowspan="3">改善前照片</th>
+            <td colspan="2" rowspan="2"><figure><img src="images/site-01.jpg" alt="改善前照片（一）：既有坡道現況" loading="lazy"><figcaption>改善前照片（一）</figcaption></figure></td>
+            <th rowspan="2">現況說明（一）</th>
+            <td rowspan="2">既有無障礙坡道採轉折式動線設計，因彎道處輪椅轉向空間較為受限，輪椅使用者或協助推行人員於通行時，稍有不慎即容易擦撞坡道兩側設施，影響通行之順暢性及安全性。擬評估採截彎取直、拓寬坡道或改善轉向平台等方式，增加輪椅操作空間，降低擦撞風險。</td>
+          </tr>
+          <tr></tr>
+          <tr>
+            <td colspan="2"><figure><img src="images/site-02.jpg" alt="改善前照片（二）：既有坡道與周邊通路" loading="lazy"><figcaption>改善前照片（二）</figcaption></figure></td>
+            <th>現況說明（二）</th>
+            <td>自餐飲教室前方中庭增設一處無障礙坡道，直接銜接戶外舞台，增加舞台無障礙出入動線，縮短輪椅使用者往返舞台之通行距離，並改善大型集會、成果展演及各項校園活動期間人員進出舞台之分流，減少單一坡道集中使用所造成之壅塞情形，提升無障礙通路之可及性、連續性及使用安全，讓行動不便學生亦能更便利地參與舞台展演及各項校園活動。</td>
+          </tr>
+          <tr><th colspan="2">改善方法</th><td colspan="3">擬將既有無障礙坡道進行拓寬改善，配合周邊花臺、植栽區及既有扶手設施進行局部調整，增加坡道有效通行淨寬及彎道處之輪椅轉向空間，並改善坡道與前後通路之銜接，降低輪椅使用者及協助推行人員於通行過程中發生擦撞之風險，提升無障礙坡道之通行順暢性、安全性及使用便利性。</td></tr>
+          <tr><th colspan="2">預期效益</th><td colspan="3">藉由坡道拓寬及截彎取直，增加輪椅通行與轉向空間，降低擦撞風險及教職員協助推行之負擔，提升無障礙通路之安全性、順暢性及可及性，增進行動不便學生自主通行及平等參與校園活動之機會。</td></tr>
+          <tr><th colspan="2">預估經費</th><td colspan="3">工程款約2,000,000元。</td></tr>
+          <tr>
+            <th rowspan="2">改善示意圖（一）</th>
+            <td colspan="3"><figure><img src="images/plan-01.jpg" alt="改善示意圖（一）" loading="lazy"><figcaption>改善示意圖（一）</figcaption></figure></td>
+          </tr>
+          <tr><td colspan="3">藉由坡道拓寬及截彎取直，增加輪椅通行與轉向空間，降低擦撞風險及教職員協助推行之負擔，提升無障礙通路之安全性、順暢性及可及性，增進行動不便學生自主通行及平等參與校園活動之機會。</td></tr>
+          <tr>
+            <th rowspan="2">改善示意圖（二）</th>
+            <td colspan="3">
+              <div class="pair">
+                <figure><img src="images/plan-02.jpg" alt="改善示意圖（二）之一" loading="lazy"><figcaption>改善示意圖（二）之一</figcaption></figure>
+                <figure><img src="images/plan-03.jpg" alt="改善示意圖（二）之二" loading="lazy"><figcaption>改善示意圖（二）之二</figcaption></figure>
+              </div>
+            </td>
+          </tr>
+          <tr><td colspan="3">原本草地不適合輪椅直接行走，新增通路後，學生可以接近樹木、花草及戶外教學環境，增加生活體驗與感官學習的機會。讓戶外舞台有第二條無障礙進出路線，學生於舞台活動時，可以規劃一側進場、另一側退場，減少輪椅學生在狹窄通路上交會、等待或反覆轉向的情形，對校慶及大型活動尤其實用。藉由新增無障礙坡道，串聯餐飲教室前方中庭、校園綠地及戶外舞台，改善既有空間動線，提升校園綠化區域之可及性與使用效益，增加學生戶外活動及休憩空間。</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>現況照片與改善示意</h3>
-    <div class="gallery">
-      <figure>
-        <img src="images/site-01.jpg" alt="既有無障礙坡道現況照片一" loading="lazy">
-        <figcaption>圖1　既有坡道現況</figcaption>
-      </figure>
-      <figure>
-        <img src="images/site-02.jpg" alt="既有無障礙坡道現況照片二" loading="lazy">
-        <figcaption>圖2　既有坡道與周邊通路現況</figcaption>
-      </figure>
-      <figure>
-        <img src="images/plan-01.jpg" alt="改善示意圖一" loading="lazy">
-        <figcaption>圖3　改善示意圖（一）：坡道拓寬、截彎取直</figcaption>
-      </figure>
-      <figure>
-        <img src="images/plan-02.jpg" alt="改善示意圖二" loading="lazy">
-        <figcaption>圖4　改善示意圖（二）：新增第二條無障礙動線</figcaption>
-      </figure>
-      <figure>
-        <img src="images/plan-03.jpg" alt="改善示意圖三" loading="lazy">
-        <figcaption>圖5　改善示意圖（三）：銜接通路與平整鋪面</figcaption>
-      </figure>
-    </div>
 
-    <div class="prose-block">
-      <h4>改善示意（二）補充說明</h4>
-      <p>原本草地不適合輪椅直接行走，新增通路後，學生可以接近樹木、花草及戶外教學環境，增加生活體驗與感官學習的機會。讓戶外舞台有第二條無障礙進出路線，學生於舞台活動時，可以規劃一側進場、另一側退場，減少輪椅學生在狹窄通路上交會、等待或反覆轉向的情形，對校慶及大型活動尤其實用。藉由新增無障礙坡道，串聯餐飲教室前方中庭、校園綠地及戶外舞台，改善既有空間動線，提升校園綠化區域之可及性與使用效益，增加學生戶外活動及休憩空間。</p>
-    </div>
-
-    <h3>2. 經費細項表</h3>
+<h3>2. 經費細項表</h3>
     <div class="placeholder">經費細項表待建築師提供後補充。申請書所列年度總經費為 2,000,000 元。</div>
   </section>
 
